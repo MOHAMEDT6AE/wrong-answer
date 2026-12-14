@@ -696,6 +696,10 @@ html, body {
     .wa-top h1 { font-size: 32px; }
 }
 
+.wa-foot p { margin: 0 0 10px; }
+.wa-foot p:last-child { margin-bottom: 0; }
+.wa-warn-line { color: #F59E0B; }
+
 </style>
 </head>
 <body>
@@ -1133,11 +1137,15 @@ html, body {
                 el('li', {}, [el('strong', { text: 'Python: ' }), el('span', { text: 'بيتشغّل تحت trace hook، فبيقولك آخر السطور اللي اتنفذت والسطر اللي وقع والقيم اللي كانت موجودة وقتها.' })]),
                 el('li', {}, [el('strong', { text: 'C++: ' }), el('span', { text: 'بيتكومبايل بـ debug info و address/undefined-behaviour sanitizers، فالسطر والسبب بيجوا من التشغيل نفسه. مفيش ترايس سطر بسطر في C++، وده مكتوب هنا بدل ما ندّعي إنه موجود.' })]),
                 el('li', {}, [el('strong', { text: 'مش بتعرف: ' }), el('span', { text: 'لو الحل بيطلع إجابة غلط من غير ما يقع (WA منطقي)، محتاجة حل مرجعي تقارن بيه. ولو شكل الـ input مش واضح من الكود، هطلب منك sample.' })]),
-                el('li', {}, [el('strong', { text: 'الكود: ' }), el('span', { text: 'بيتبعت لـ Compiler Explorer (godbolt.org) عشان يتشغّل فعليًا، ومش بيتخزن عندي ولا في أي قاعدة بيانات.' })])
+                el('li', {}, [el('strong', { text: 'الخصوصية: ' }), el('span', { text: 'الصفحة دي نفسها ملهاش سيرفر وملهاش قاعدة بيانات، ومفيش أي حاجة بتتحفظ عندنا ولا في المتصفح بعد ما تقفل التاب. لكن عشان الكود يتشغّل، بيتبعت فعلًا لـ Compiler Explorer (godbolt.org)، وده سيرفر عام بتاع طرف تالت: إحنا مش بنتحكم في اللي بيعمله هو، وممكن يحتفظ بالكود أو بجزء منه حسب سياسته.' })])
             ])
         ]);
 
-        var foot = el('div', { class: 'wa-foot', text: 'مفيش أي تخزين للكود. كل تشغيل بيروح لمحرك Compiler Explorer العام، ولو المحرك اتزنق ممكن يبطأ أو يرفض.' });
+        var foot = el('div', { class: 'wa-foot' }, [
+            el('p', { text: 'اللي الأداة دي بتعمله: مفيش تخزين. الكود اللي بتلزقه عايش في الصفحة بس، ومش بيتحفظ عندنا ولا في المتصفح بعد ما تقفل التاب.' }),
+            el('p', { text: 'اللي بيحصل برّه: كل تشغيل بيتبعت لـ Compiler Explorer (godbolt.org)، وهو محرك عام بتاع طرف تالت. إحنا مش بنتحكم في سياسة الاحتفاظ عنده، فممكن يحتفظ بالكود المرسل. ولو المحرك اتزنق ممكن يبطأ أو يرفض التشغيل.' }),
+            el('p', { class: 'wa-warn-line', text: 'لو بتجرّب: استخدم كود سامبل بس. متلزقش أسرار ولا باسوردات ولا مفاتيح ولا كود كورس أو شغل خاص.' })
+        ]);
 
         [top, els.seg, els.editor, els.annotated, els.run, els.notice, els.steps, els.results, limits, foot].forEach(function (n) { root.appendChild(n); });
     }
