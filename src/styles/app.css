@@ -744,7 +744,8 @@ html, body {
 .wa-evidence .wa-ev-state {
     font-family: var(--wa-code);
     font-size: 11px;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .wa-evidence .is-ok { color: var(--wa-ok); }
