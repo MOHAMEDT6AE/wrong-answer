@@ -1,0 +1,13 @@
+{
+  "name": "wrong-answer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Paste a competitive-programming solution, get the input that breaks it, the line it dies on, and the variable values at that moment.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "serve": "python3 -m http.server 8080",
+    "e2e": "node tests/e2e.mjs"
+  },
+  "license": "MIT"
+}
