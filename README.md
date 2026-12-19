@@ -1,157 +1,56 @@
-# الإجابة الخاطئة — Wrong Answer
+# Wrong Answer
 
-**Paste a competitive-programming solution. Get the input that breaks it, the line it dies on, and the variable values at that moment.**
+**Paste broken code. It runs it for real, finds the faults line by line, explains them in simple Egyptian Arabic (or English), and proposes fixes you approve before anything changes.**
 
-Live: **https://mohamedt6ae.github.io/wrong-answer/**
+Built for the BATU ICPC Judge Hackathon 2026.
 
-Built for the ICPC community at [BATU ICPC JudgeCraft 2026](https://judgecraft.batechu.com/).
+- **Live:** https://wrong-answer.pages.dev/
+- **Preview:** https://wrong-answer-preview.pages.dev/
 
----
+This pack is synced to the v12 build in `site/`.
 
-## The problem this solves
+## What it does
 
-Every ICPC team knows the loop: submit, get `Wrong answer on test 7`, then spend forty
-minutes guessing. The judge tells you *that* you failed and never *where*. Tools that
-"review your code" answer with opinions, and an opinion cannot be re-run.
+- **Real execution, not guessing.** Code is compiled and run on Compiler Explorer with generated trials (sample, extremes, all-negative, single element, zero elements, large input). C/C++ run under ASan + UBSan, so overflow, division by zero, and out-of-bounds are caught with the exact line and the input that triggered them.
+- **8 languages:** C++, Python, C, Java, Go, Rust, Kotlin, Swift.
+- **Sees behind compile errors.** When the build fails, it applies the compiler's own fix-its (missing `;`, missing `#include`/`import`) to a temporary copy, rebuilds, and runs trials on it — faults hidden behind the first error are reported with original line numbers and marked «ورا خطأ الترجمة» (behind the build error). Your code is never changed by this.
+- **Game and library code.** If headers like `glad/glad.h`, GLFW, glm, raylib, or SDL are missing on the runner, the check continues with stub headers and a syntax-only compile, and says so plainly: the code was not executed, build errors are compiler evidence, and logic observations are labeled hints.
+- **Logic hints, labeled as hints.** Opposite keys moving the same way (W/S), `glClear` without depth, loops one step past the array, a max accumulator starting at 0, shifts into the sign bit. Hints are never counted as proven faults.
+- **Fix all, in rounds, with proof.** Deterministic local fixes (semicolons, includes, loop bounds, `int` → `long long`, max-init, div-by-zero guard) are previewed as before/after diffs. After applying to a copy and rechecking on the same trials, a second round automatically looks for faults that were hidden behind the first ones and adds those fixes to the same preview. Nothing is written to the editor until you accept the whole set; a round that adds a new failure is discarded; undo restores the original exactly.
+- **AI assistant (optional).** Cloudflare Workers AI explains behavior problems in simple Egyptian Arabic with a Problem/Cause/Fix structure. Cited line numbers are validated on the server against your code; invented lines are dropped. AI output is labeled unverified until a real run confirms it. Code is sent only when you press an assistant button.
+- **Honest verdicts.** Passing trials is reported as «ده مش معناه إنه صح» — not proof of correctness. No Wrong Answer claim without a reference solution or expected output. Evidence, hints, and AI suggestions are visibly separate.
 
-This tool answers with evidence. It generates edge-case inputs from the shape of the
-problem, runs your program on them for real, and reports the first input that breaks it
-together with the line, the reason, and (in Python) the variable values at that moment.
+## How to run / deploy
 
-The one sentence the whole project stands on:
+Static site + one Cloudflare Pages worker (`_worker.js`, advanced mode). No build step.
 
-> **We don't tell you your code is wrong. We hand you the input that breaks it.**
+1. Create a Cloudflare Pages project and direct-upload the contents of `site/` (or this repo root if you move the files up).
+2. Optional, for the assistant: project Settings → Bindings → add a **Workers AI** binding named exactly `AI` (Production and Preview), then redeploy. Without it the assistant honestly reports «مش متوصل» and everything else works. Free tier: 10,000 Neurons/day; when exhausted the assistant pauses, the checker does not.
+3. `_headers` ships CSP (inline-script hashes), HSTS, frame denial, COOP/CORP, and a restrictive Permissions-Policy. **After any edit to inline scripts in `index.html`, recompute the CSP `sha256-…` hashes in both the meta tag and `_headers`** — a stale hash blocks the whole engine while the page still opens.
 
-That is an engineering decision, not a slogan: **the verdict comes from execution, never
-from a model.** Every finding in the UI carries the test that produced it. If the tool
-cannot break your code, it says so instead of inventing a bug.
-
-## What a run does
-
-1. **Read the input shape from the code.** Eight shapes are recognised from how the
-   solution reads stdin (`cin >> n` + a loop, `while (t--)`, `cin >> n >> q`,
-   `list(map(int, input().split()))`, …). A pasted sample input overrides the guess. If
-   neither is conclusive the tool says `unknown` and asks for a sample instead of guessing.
-2. **Build a deterministic battery of edge inputs.** Maximum values with a small `n`,
-   the smallest possible case, negatives, duplicates, `n = 0` (only when the statement
-   allows it), an oversized case for complexity, and for multi-test input the same case
-   twice to catch state that is not reset between test cases.
-3. **Compile and execute for real** on [Compiler Explorer](https://godbolt.org): gcc 13.2
-   with `-fsanitize=address,undefined`, or CPython 3.15 under a tracing harness.
-4. **Report only what the run produced**: score, findings, the failing line with code
-   context, the input that broke it (copyable), and the full table of tests that ran.
+Local preview: serve `site/` with any static server; `/ce`, `/ai`, and `/cf` need the worker, so use `wrangler pages dev site` for full behavior.
 
 ## Architecture
 
-No framework, no build step, no dependencies. ES modules served straight from GitHub Pages.
+- `index.html` — the whole UI and check engine (trial generation, Compiler Explorer client, sanitizer-output analysis, deterministic fixes, fix-round flow, notebook).
+- `app.css`, `layer.js`, `fonts/` — styling and the original look layer.
+- `_worker.js` — same-origin guard, rate/body limits, `/ce` proxy (Compiler Explorer `/api/*` only), `/cf` Codeforces handle lookup, `/ai` Workers AI with server-side line validation.
+- `_headers` — security headers for static responses.
 
-```
-index.html                  shell: CSP, fonts, one module script
-src/
-  config.js                 compilers, scoring weights, enforced guards  ← everything tunable
-  state.js                  the single in-memory state object
-  main.js                   wiring only: state in, DOM out
-  engine/                   pure logic, no DOM, unit-tested in Node
-    shape.js                input-shape inference from the code
-    limits.js               constraint parsing from a pasted statement
-    tests.js                deterministic edge-case generator
-    runner.js               the only network call (Compiler Explorer client)
-    diagnose.js             sanitizer / traceback → line + reason + fix
-    harness.js              the Python tracing harness
-    plan.js                 one run: tests → executions → findings
-    scoring.js              the score, and nothing but the score
-  ui/                       rendering
-    dom.js  editor.js  results.js  panels.js
-  styles/app.css
-tests/
-  engine.test.mjs           23 unit tests (node --test)
-  e2e.mjs                   optional browser smoke test (puppeteer-core)
-docs/
-  demo-script.md            the timed demo video shot list
-```
+Privacy, stated in the UI: code goes to Compiler Explorer through `/ce` to run; code + evidence go to Cloudflare Workers AI only on an assistant press; a Codeforces handle is sent only on «هاته».
 
-**Data flow:** `editor → shape + limits → tests → runner (×N, 3 lanes) → evaluate → findings → score → UI`.
-The engine never imports the UI, so `npm test` runs the whole pipeline against a fake
-runner with no browser and no network.
+## Honesty and limits
 
-## How execution and tracing actually work
+- Game code with missing libraries is syntax-checked with stubs, **not executed**; runtime behavior there is unverified.
+- A max-init fault behind a crashing out-of-bounds is a labeled hint until the crash is fixed; then the all-negative trial proves it.
+- The assistant can cite a real line for a wrong reason; only recheck execution settles it.
+- Generated trials are finite. Clean means "no fault found on these trials", never "correct".
+- No expected-output field by design; logical Wrong Answer needs a reference solution.
 
-**C++** is compiled with `-O1 -g -fsanitize=address,undefined -std=c++17` and executed.
-Line numbers come from the sanitizer's own prefix (`/app/example.cpp:11:9: runtime error: …`).
-UBSan *recovers* and the process can still exit 0, so a zero exit code is not treated as a
-clean run: stderr is scanned for `runtime error:` and `AddressSanitizer` on every result.
-Compile errors take the line from the compiler's structured `tag.line`, not from a regex
-over the message.
+## Test numbers (2026-12-19/20, jsdom + real Compiler Explorer, and live)
 
-**Python** cannot be instrumented by flags, so the source is base64-encoded into a harness
-that installs `sys.settrace`. The harness records the last executed line numbers, catches
-the exception, walks the traceback to the deepest frame belonging to the user's file, and
-reports that line plus up to ten locals of the frame that was alive when it raised. The
-program's own behaviour is untouched: same stdin, same stdout, no re-execution.
-
-**Honest limit:** C++ has no line-by-line trace here (that would need gdb-level control of
-the runner). The line comes from the sanitizer. The UI says so in the panel where a user
-would expect a trace, instead of pretending otherwise.
-
-**Wrong answers without a crash** need a reference solution: paste one and the tool runs it
-on the same inputs and shows the first diff. Without a reference it measures robustness,
-not correctness, and says that too.
-
-## The scoring formula
-
-```
-score = max(0, 100 − Σ weight(finding))
-```
-
-| finding | weight | what it means |
-| --- | --- | --- |
-| `ce` | 60 | does not compile |
-| `rte` | 40 | crashes (signal, uncaught exception) |
-| `wa` | 30 | output differs from the reference solution |
-| `ub` | 25 | sanitizer reports undefined behaviour |
-| `reset` | 25 | same test case twice → different output (state not reset) |
-| `tle` | 20 | exceeded the time limit on the large case |
-
-A finding is distinct by `(kind, line, reason)`: one crash that fires on four tests is
-deducted once. There is no bonus and no hidden term, so the same code and the same limits
-always produce the same score. `tests/engine.test.mjs` pins the arithmetic.
-
-## Security model (summary)
-
-The full threat model is in [SECURITY.md](SECURITY.md). The short version:
-
-- **No backend, no database, no accounts, no cookies, no `localStorage`, no telemetry.**
-  The site is static files; code lives in the page and nowhere else.
-- **One network destination:** `godbolt.org`. Enforced by a `Content-Security-Policy`
-  meta tag (`connect-src https://godbolt.org`), not just documented.
-- **User code is never executed inside the page** — no `eval`, no interpreter. Execution
-  happens on Compiler Explorer's sandboxed runners; results come back as text and are
-  rendered as text (no `innerHTML` anywhere in the DOM helpers).
-- **No model at runtime**, so the usual prompt-injection surface does not exist: findings
-  are derived from compiler/interpreter output, not from generated prose.
-- **Guards enforced before any request:** 64 KB of code, at most 8 tests per run, 3
-  parallel executions, a 4-second cooldown between runs, and a 45-second timeout per request.
-- **Supply chain:** zero third-party JavaScript, zero npm dependencies at runtime, fonts
-  self-hosted (no font CDN request).
-
-## Running it
-
-```bash
-npm test          # 23 unit tests, no network, no browser
-python3 -m http.server 8080   # then open http://localhost:8080
-```
-
-Opening `index.html` from `file://` will not work: ES modules need an HTTP origin. That is
-why the deployed copy exists.
-
-## What it does not do
-
-- It does not prove a solution correct. It proves specific inputs do not break it.
-- It does not know the problem statement unless you paste it; the limits come from the
-  statement when given and from defaults otherwise (both are shown in the result).
-- It cannot see the official tests, and it does not talk to the judge.
-- It needs the network: execution is remote, and a slow Compiler Explorer makes the run slow.
-
-## Team
-
-Mohamed Ahmed Mohamed Ghareb — BATU ICPC JudgeCraft 2026.
+- Planted C++ (2 missing `;`, missing `<vector>`, `i <= n` out-of-bounds, `mx = 0`, sum overflow): scan found 4 causes; fix-all round 1 applied 5 edits, round 2 widened `sum` to `long long`; recheck **7/7 trials pass, 0 findings**; editor unchanged until accept; undo restored the original exactly.
+- OpenGL game code (glad/GLFW/glm): **4/4** — both missing semicolons as compiler evidence, W/S same-direction and missing depth-clear as labeled hints, stub use disclosed.
+- Correct C++: 7/7, zero false findings. No-input overflow and division by zero caught on the right line with the right classification. Three runtime bugs counted as 3, no duplicates.
+- Assistant line validation: a reply citing an invented line 999 had that sentence dropped server-side (`droppedInvalidLines: 1`). Live assistant review of the game code cited the real lines (37/39 movement, 121 depth-clear, 32/135 semicolons) with the unverified label shown.
+- Languages: the selector ships 8 languages (C++, Python, C, Java, Go, Rust, Kotlin, Swift), verified populated live; correct-code and crash cases were exercised across the supported set during the sprint (JavaScript was removed after testing showed stdin does not reach `readline()` on Compiler Explorer, rather than claiming support that does not work).
