@@ -131,7 +131,7 @@ body{
 .vs-app .waRev .wrow.n{background:#2a2a2a; color:#cfcfcf}
 .vs-app .waRev .wseg i{background:#4a4a4a}
 .vs-app .waRev .wrow.g{background:rgba(137,209,133,.12); color:#a8e0a5}
-.vs-app .waRev .wrow.b{background:rgba(241,76,76,.12); color:#f4a3a3}
+.vs-app .waRev .wrow.b{background:#2a2a2a; color:#e8e8e8}
 .vs-app .waRev .wt .k{color:#569cd6} .vs-app .waRev .wt .s{color:#ce9178}
 .vs-app .waRev .wt .c{color:#6a9955} .vs-app .waRev .wt .n{color:#b5cea8}
 /* the sheet's code preview carries its own dark ink from the light theme */
@@ -251,3 +251,174 @@ html.vs-busy #btnRun, html.vs-busy #btnFixAll{opacity:.55}
 /* the app fills the frame instead of a fixed window height */
 .vs-app{height:auto!important; flex:1 1 auto; min-height:0}
 @media (max-width:900px){ .vs-app{height:auto!important} }
+
+/* v17 polish only: same layout/text, clearer spacing, contrast and touch targets */
+:root{--vs-page:#e9eaec}
+body{padding:14px}
+.vsframe{height:calc(100dvh - 28px);border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.16),0 30px 70px -38px rgba(0,0,0,.6),0 8px 20px -14px rgba(0,0,0,.3)}
+.vsbar{height:36px;padding:0 14px}
+.vs-app{--fg:#d6d6d6;--muted:#b8b8be;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.2);--radius:8px;--topbar:44px;font-size:13px;line-height:1.55}
+.vs-app .topbar{padding:0 12px;gap:10px}
+.vs-app .iconbtn{height:30px;padding:0 12px;border-radius:6px}
+.vs-app .side{padding:12px}
+.vs-app .sect{border-radius:8px;margin-bottom:10px}
+.vs-app .sect>summary{padding:10px 12px;font-size:12.5px;cursor:pointer}
+.vs-app .sbody{padding:2px 12px 12px;gap:9px}
+.vs-app .editorbar{min-height:40px;height:auto;padding:5px 10px;gap:8px}
+.vs-app .gutter{color:#8f8f96}
+.vs-app .gutter .gnums{line-height:21px}
+.vs-app .hl,.vs-app .codearea{font-size:13px;line-height:21px;padding:12px 14px}
+.vs-app .btn{min-height:30px;height:auto;padding:5px 12px;border-radius:6px;font-size:12.5px;transition:background .12s ease,border-color .12s ease}
+.vs-app .btn-primary,.vs-app .btn.primary{padding-inline:16px}
+.vs-app .btabs{min-height:36px;padding-inline:10px;gap:4px}
+.vs-app .btab{padding:7px 10px;font-size:12px}
+.vs-app .find{border-radius:8px;padding:12px;margin-bottom:10px}
+.vs-app .verdict{border-radius:8px;padding:12px;margin-bottom:10px}
+.vs-app .fld{min-height:32px;padding:7px 9px;border-radius:6px;font-size:12px}
+.vs-lang select{min-height:30px;border-radius:6px;padding:5px 10px}
+.vs-fixbtn{padding:9px 12px;margin-bottom:10px}
+.vs-app :focus-visible{outline:2px solid #3794ff;outline-offset:2px}
+.vs-app .codearea:focus-visible{outline:none}
+.vs-app ::-webkit-scrollbar{width:10px;height:10px}
+.vs-app ::-webkit-scrollbar-thumb{background:#424242;border:2px solid transparent;border-radius:8px;background-clip:padding-box}
+.vs-app ::-webkit-scrollbar-thumb:hover{background:#555;background-clip:padding-box}
+.vs-app ::-webkit-scrollbar-track{background:transparent}
+@media (max-width:820px){
+  body{padding:0}
+  .vsframe{height:auto;min-height:100dvh;border-radius:0}
+  .vs-app .btn,.vs-app .iconbtn{min-height:36px}
+  .vs-app .side{padding:10px}
+  .vs-app .topbar{flex-wrap:wrap;height:auto;min-height:44px;padding-block:6px}
+}
+@media (max-width:560px){
+  .vs-app .hl,.vs-app .codearea{font-size:11.5px;line-height:20px;padding:10px}
+  .vs-app .gutter .gnums{line-height:20px}
+  .vs-app .sect>summary{padding:11px 12px}
+}
+
+/* v23 mobile: bigger tap targets, no sideways scroll */
+@media (max-width:820px){
+  html,body{overflow-x:hidden}
+  .vs-app .btn,.vs-app .iconbtn,.vs-app .btab{min-height:44px}
+  .vs-app .fld,.vs-lang select{min-height:44px;font-size:16px}
+  .vs-app .sect>summary{min-height:44px;display:flex;align-items:center}
+  .vs-app .codearea{font-size:16px}
+  .vs-app .hl{font-size:16px}
+}
+/* v23 mobile: one scroll, real tap targets, no clipped panels */
+.vs-app #gates{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.vs-app .gutter{padding-top:12px}
+.vs-app .gutter .gl{line-height:21px}
+.vs-app .fline code{overflow-wrap:anywhere;word-break:break-word}
+.vs-app .sumchip{max-width:100%;overflow-wrap:anywhere}
+.vs-app .hrow{flex-wrap:wrap}
+.toast{max-width:calc(100vw - 24px)}
+@media (max-width:900px){
+  body{overflow:auto}
+  .vsframe{height:auto;min-height:100dvh;border-radius:0;box-shadow:none;overflow:visible}
+  .vs-app{overflow:visible}
+  .vs-app .btabs{overflow-x:auto;scrollbar-width:none}
+  .vs-app #runMeta{display:none}
+  .vs-app .findbar{flex-wrap:wrap}
+  .vs-app .waRev .wline{grid-template-columns:28px minmax(0,1fr)}
+  .vs-app .waRev .wt{white-space:pre-wrap;overflow-wrap:anywhere}
+}
+@media (max-width:820px){
+  .vs-app .waRev .wapply,.vs-app .waRev .wmini,.vs-app .waRev .wchip,.vs-app .waRev .wundo{min-height:44px}
+  .vs-app .waRev .wclose{width:44px;height:44px}
+  .vs-app .fld,.vs-app .findbar input,.vs-app #intent{font-size:16px}
+}
+@media (max-width:560px){
+  .vs-app .gutter{flex-basis:38px;padding-top:10px}
+  .vs-app .gutter .gl{line-height:20px}
+  .vs-app .pill{white-space:normal}
+}
+
+/* ---- CodeMirror 6 editor (v32): VS Code dark surface, LTR, fills wrap ----
+   Gutter alignment: CodeMirror itself offsets the first gutter element by
+   .cm-content's top padding, so .cm-gutters must have NO top padding of its
+   own (v31 added 10px = half the 20px line, dropping numbers half a line).
+   Content, lines and gutter share identical font metrics so baselines match. */
+.vs-app .editorwrap{direction:ltr}
+.vs-app .codewrap{position:relative;flex:1 1 auto;min-width:0;min-height:0;display:flex}
+#cmHost{display:none;position:absolute;inset:0;direction:ltr;text-align:left;overflow:hidden}
+#cmHost .cm-editor{height:100%;max-height:100%;display:flex;flex-direction:column;outline:none;direction:ltr;text-align:left;font-size:12.5px;line-height:20px}
+#cmHost .cm-scroller{flex:1 1 auto;min-height:0;overflow:auto;font-family:var(--vs-mono);font-size:12.5px;line-height:20px;direction:ltr;align-items:stretch}
+#cmHost .cm-gutters{flex:0 0 auto;align-self:stretch;padding:0;margin:0;font-family:var(--vs-mono);font-size:12.5px;line-height:20px}
+#cmHost .cm-gutterElement{margin:0;padding-top:0;padding-bottom:0;font-size:12.5px;line-height:20px;box-sizing:border-box}
+#cmHost .cm-content{flex:1 1 auto;min-width:0;text-align:left;padding:10px 0;font-family:var(--vs-mono);font-size:12.5px;line-height:20px}
+#cmHost .cm-line{padding-top:0;padding-bottom:0;font-size:12.5px;line-height:20px}
+.vs-app .editorwrap.cm-on #cmHost{display:block}
+.vs-app .editorwrap.cm-on .gutter,
+.vs-app .editorwrap.cm-on .hl,
+.vs-app .editorwrap.cm-on .codearea{display:none!important}
+@media (max-width:820px){
+  #cmHost .cm-editor,#cmHost .cm-scroller,#cmHost .cm-gutters,
+  #cmHost .cm-gutterElement,#cmHost .cm-content,#cmHost .cm-line{font-size:13px;line-height:21px}
+  #cmHost .cm-content{padding:8px 0}
+  #cmHost .cm-gutters{padding:0}
+}
+
+
+/* ---- v35: small muted Arabic (notebook/log) must stay joined ----
+   Root cause was not letter-spacing (v34 zeroed it): .kv, .bkdet>summary,
+   .bkwhy and .log set Arabic UI text in var(--mono) + direction:ltr.
+   Monospace stacks (PlexMono/JetBrains Mono/Consolas/Courier) have no joined
+   Arabic shaping, so Chrome fell back per-glyph and letters rendered isolated
+   and spaced. Arabic UI text goes back to the Arabic sans (PlexAr) + RTL;
+   numbers/code inside keep mono LTR via the child rules below. */
+html[lang="ar"] .vs-app .kv,
+html[lang="ar"] .vs-app .bkdet>summary,
+html[lang="ar"] .vs-app .bkwhy,
+html[lang="ar"] .vs-app .hrow,
+html[lang="ar"] .vs-app .hintline,
+html[lang="ar"] .vs-app .io-label,
+html[lang="ar"] .vs-app .log,
+html[lang="ar"] .vs-app .logline,
+html[lang="ar"] .vs-app .linechip,
+html[lang="ar"] .vs-app .tcue,
+html[lang="ar"] .vs-app .msg,
+html[lang="ar"] .vs-app #gates .lbl,
+html[lang="ar"] .vs-app .askbox .fld{
+  font-family:var(--vs-sans)!important;
+  letter-spacing:0!important;
+  word-spacing:normal!important;
+  text-transform:none!important;
+  font-variant-ligatures:normal;
+  font-feature-settings:normal;
+}
+html[lang="ar"] .vs-app .kv,
+html[lang="ar"] .vs-app .bkdet>summary,
+html[lang="ar"] .vs-app .hrow,
+html[lang="ar"] .vs-app .hintline,
+html[lang="ar"] .vs-app .io-label,
+html[lang="ar"] .vs-app #gates .lbl{
+  direction:rtl!important;
+  text-align:right;
+}
+html[lang="ar"] .vs-app .bkwhy,
+html[lang="ar"] .vs-app .log,
+html[lang="ar"] .vs-app .logline,
+html[lang="ar"] .vs-app .msg{
+  direction:rtl!important;
+  text-align:start;
+  unicode-bidi:plaintext;
+  word-break:normal;
+  overflow-wrap:anywhere;
+}
+html[lang="ar"] .vs-app .bkwhy{font-size:11.5px;line-height:1.65}
+html[lang="ar"] .vs-app .hintline,
+html[lang="ar"] .vs-app .io-label{font-size:11.5px}
+html[lang="ar"] .vs-app .log{font-size:12px;line-height:1.65}
+html[lang="ar"] .vs-app .bkdet>summary .kv{flex:1 1 auto}
+/* numbers / code / stored input inside those rows stay mono LTR */
+html[lang="ar"] .vs-app .kv b,
+html[lang="ar"] .vs-app .bkwhy .miniin,
+html[lang="ar"] .vs-app .bkwhy pre,
+html[lang="ar"] .vs-app .bkwhy code,
+html[lang="ar"] .vs-app .log code{
+  font-family:var(--vs-mono)!important;
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+html[lang="ar"] .vs-app .askbox .fld{direction:rtl!important;text-align:right}

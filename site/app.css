@@ -1,0 +1,424 @@
+@font-face{font-family:'Kufam';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/Kufam-700-0.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'PlexAr';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/PlexAr-400-1.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'PlexAr';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/PlexAr-500-2.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'PlexAr';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/PlexAr-600-3.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'PlexAr';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/PlexAr-400-4.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'PlexAr';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/PlexAr-500-5.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'PlexAr';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/PlexAr-600-6.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'PlexMono';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/PlexMono-400-7.woff2') format('woff2')}
+@font-face{font-family:'PlexMono';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/PlexMono-500-8.woff2') format('woff2')}
+
+.vs-app .gutter .gnums{margin:0;padding:0;font:inherit;line-height:20px;white-space:pre;color:inherit}
+
+/* ---------------------------------------------------------------- frame */
+:root{
+  --vs-page:#f0f0f0; --vs-ink:#1b1b1d; --vs-ink-2:#3c3c3f; --vs-muted:#5f5f63;
+  --vs-blue:#0078d4; --vs-blue-hover:#0066b8; --vs-link:#0069cc;
+  --vs-sans:'PlexAr',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --vs-mono:'PlexMono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+html,body{height:100%}
+body{
+  margin:0; padding:10px; background:var(--vs-page); color:var(--vs-ink);
+  font-family:var(--vs-sans); overflow:hidden;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+*{box-sizing:border-box}
+.vsframe{
+  height:calc(100dvh - 20px); display:flex; flex-direction:column;
+  background:#181818; border-radius:12px; overflow:hidden;
+  box-shadow:0 0 0 1px rgba(0,0,0,.14), 0 26px 60px -34px rgba(0,0,0,.55), 0 6px 16px -12px rgba(0,0,0,.28);
+}
+.vsbar{
+  display:flex; align-items:center; gap:10px; height:34px; padding:0 12px; flex:0 0 auto;
+  background:#2b2b2b; border-bottom:1px solid rgba(255,255,255,.06); direction:ltr;
+}
+.vsdots{display:flex; gap:7px; flex:0 0 auto}
+.vsdots i{width:11px; height:11px; border-radius:50%; background:#4a4a4a; display:block}
+.vsbar .vs-title{
+  flex:1 1 auto; text-align:center; font-family:var(--vs-mono); font-size:11.5px;
+  color:#9d9d9d; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.vsbar .vs-brand{
+  display:inline-flex; align-items:center; gap:8px; flex:0 0 auto; direction:rtl;
+  font-family:var(--vs-sans); font-size:12.5px; font-weight:600; color:#e7e7e7;
+}
+.vsbar .vs-brand .vsmark{
+  width:19px; height:19px; border-radius:5px; background:var(--vs-blue); color:#fff;
+  display:grid; place-items:center; font-family:var(--vs-mono); font-size:13px; font-weight:700; line-height:1;
+}
+@media (max-width:820px){
+  body{padding:0}
+  .vsframe{height:100dvh; border-radius:0; box-shadow:none}
+  .vsbar{height:30px; padding:0 10px}
+  .vsbar .vs-title{font-size:10.5px}
+}
+
+/* ------------------------------------------------------------- the app */
+.vs-app{
+  /* VS Code dark, mapped onto the tool's own tokens */
+  --bg:#1e1e1e; --panel:#252526; --panel2:#1f1f1f; --fg:#cccccc; --muted:#a8a8ae;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.16);
+  --brand:#0078d4; --ok:#89d185; --warn:#cca700; --info:#3794ff; --crit:#f14c4c;
+  --radius:6px; --topbar:40px;
+  --sans:var(--vs-sans); --mono:var(--vs-mono); --disp:var(--vs-sans);
+  --lw:280px; --rw:320px;
+  position:relative; height:clamp(600px,78vh,880px); display:flex; flex-direction:column;
+  overflow:hidden; background:var(--bg); direction:rtl; color:var(--fg);
+  max-width:100%; transform:translateZ(0);
+}
+/* nothing inside the frame may widen it: panels shrink, the editor scrolls in its own box */
+.vs-app .workspace,.vs-app .center,.vs-app .editorwrap,.vs-app .side{min-width:0; max-width:100%}
+.vs-app .topbar{flex:0 0 auto; height:var(--topbar); background:#252526; border-bottom:1px solid rgba(255,255,255,.07);
+  padding:0 10px; gap:8px}
+.vs-app .brand{display:none!important}
+.vs-app .brand #brandName{font-size:13px}
+.vs-app .iconbtn{border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); border-radius:4px;
+  color:#d4d4d4; font-size:12px; height:26px; padding:0 10px}
+.vs-app .iconbtn:hover{background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.2)}
+.vs-app .notice{background:#04395e; color:#cfe6f7; border-bottom:1px solid rgba(255,255,255,.08); font-size:11.5px}
+.vs-app .notice b{color:#fff}
+
+.vs-app .workspace{flex:1 1 auto; height:auto!important; min-height:0!important;
+  grid-template-rows:minmax(0,1fr)!important; gap:0}
+.vs-app .center{height:auto!important; min-height:0; margin:0!important; border:0!important; border-radius:0!important;
+  background:var(--bg)!important; box-shadow:none!important}
+.vs-app .center::before{content:none!important}
+.vs-app .side{background:var(--panel2); backdrop-filter:none; padding:10px}
+.vs-app .sect{background:#252526; border:1px solid rgba(255,255,255,.07); border-radius:4px; box-shadow:none}
+.vs-app .sect>summary{color:#cccccc; font-weight:600; font-size:12px}
+.vs-app .editorbar{background:#1e1e1e; border-bottom:1px solid rgba(255,255,255,.06); height:34px}
+.vs-app .editorwrap{background:#1e1e1e; background-image:none}
+.vs-app .gutter{background:#1e1e1e; color:#858585; border-inline-end:1px solid rgba(255,255,255,.05)}
+.vs-app .hl,.vs-app .codearea{font-size:12.5px; line-height:20px; padding:10px 12px}
+.vs-app .hl .k{color:#569cd6} .vs-app .hl .s{color:#ce9178} .vs-app .hl .c{color:#6a9955}
+.vs-app .hl .n{color:#b5cea8} .vs-app .hl .p{color:#d4d4d4} .vs-app .hl .t{color:#4ec9b0}
+.vs-app .hl .f{color:#dcdcaa}
+.vs-app .hl .line.err{background:rgba(241,76,76,.16); box-shadow:inset 2px 0 0 #f14c4c}
+.vs-app .hl .line.warn{background:rgba(204,167,0,.14); box-shadow:inset 2px 0 0 #cca700}
+.vs-app .hl .line mark{background:rgba(38,79,120,.85); color:inherit; border-radius:2px}
+.vs-app .codearea{caret-color:#aeafad}
+.vs-app .codearea::selection{background:#264f78}
+.vs-app .bottom{background:#1e1e1e; border-top:1px solid rgba(255,255,255,.07); backdrop-filter:none}
+.vs-app .btabs{background:#252526; border-bottom:1px solid rgba(255,255,255,.06)}
+.vs-app .btab{font-size:11.5px; color:#9d9d9d; border-radius:0}
+.vs-app .btab[aria-selected="true"]{color:#e7e7e7; box-shadow:inset 0 -1px 0 #0078d4}
+.vs-app .btn{border:1px solid rgba(255,255,255,.14); background:#313131; border-radius:4px; color:#cccccc;
+  font-family:var(--vs-sans); font-weight:500}
+.vs-app .btn:hover{background:#3c3c3c}
+.vs-app .btn-primary,.vs-app .btn.primary{background:var(--brand); border-color:var(--brand); color:#fff;
+  font-weight:600; box-shadow:none}
+.vs-app .btn-primary:hover,.vs-app .btn.primary:hover{background:#026ec1; filter:none}
+.vs-app .find{background:#252526; border:1px solid rgba(255,255,255,.08); border-radius:4px}
+.vs-app .find-h .find-t{font-weight:600}
+.vs-app .verdict{border-radius:4px}
+.vs-app .fld{background:#1e1e1e; border:1px solid rgba(255,255,255,.12); border-radius:4px; color:#cccccc;
+  font-family:var(--vs-mono); font-size:11.5px}
+.vs-app .fld:focus{border-color:#0078d4; outline:1px solid #0078d4}
+.vs-app #gates .tube{background:rgba(255,255,255,.08); box-shadow:none; border-radius:3px}
+.vs-app #gates .tube i{background:#89d185}
+.vs-app #gates .lbl{font-family:var(--vs-mono); color:#9d9d9d}
+.vs-app .waRev{--wp:#252526; --wed:#1e1e1e; --wln:rgba(255,255,255,.09); --wln2:rgba(255,255,255,.07);
+  --wink:#e7e7e7; --wink2:#c8c8c8; --wmuted:#9d9d9d; --wamber:#3794ff; --wbad:#f14c4c; --wbadbg:rgba(241,76,76,.10);
+  --wok:#89d185; --wokbg:rgba(137,209,133,.10);
+  background:#252526; border-color:rgba(255,255,255,.10); box-shadow:0 24px 60px -30px #000}
+.vs-app .waRev .wapply,.vs-app .waRev .wacts #btnFixAccept{background:var(--brand); color:#fff}
+.vs-app .waRev .wmini,.vs-app .waRev .wclose,.vs-app .waRev .wacts .btn{background:#2d2d2d; border-color:rgba(255,255,255,.14); color:#dcdcdc}
+.vs-app .waRev .wmini:hover,.vs-app .waRev .wclose:hover,.vs-app .waRev .wacts .btn:hover{background:#3a3a3a}
+.vs-app .waRev .wpatch{background:#232a24; border-block-color:rgba(255,255,255,.08)}
+.vs-app .waRev .wchip{background:#262626; border-color:rgba(255,255,255,.14); color:#cfcfcf}
+.vs-app .waRev .wfoot{background:#252526; border-top-color:rgba(255,255,255,.08); color:#9d9d9d}
+.vs-app .waRev .wrow.n{background:#2a2a2a; color:#cfcfcf}
+.vs-app .waRev .wseg i{background:#4a4a4a}
+.vs-app .waRev .wrow.g{background:rgba(137,209,133,.12); color:#a8e0a5}
+.vs-app .waRev .wrow.b{background:#2a2a2a; color:#e8e8e8}
+.vs-app .waRev .wt .k{color:#569cd6} .vs-app .waRev .wt .s{color:#ce9178}
+.vs-app .waRev .wt .c{color:#6a9955} .vs-app .waRev .wt .n{color:#b5cea8}
+/* the sheet's code preview carries its own dark ink from the light theme */
+.vs-app .waRev .wt{color:#d4d4d4}
+.vs-app .waRev .wg{color:#8a8a8f}
+.vs-app .waRev .wline{color:#d4d4d4}
+.vs-app .waOverlay{background:#1e1e1e}
+/* the review sheet's plain code block is raw code in an RTL container: keep it LTR */
+.vs-app .wcode{direction:ltr; text-align:left; white-space:pre; font-family:var(--mono); font-size:11.5px; line-height:24px; color:#d4d4d4}
+
+/* narrower: the app keeps its own responsive layout, the frame lets it grow */
+@media (max-width:1180px){
+  .vs-app{height:clamp(560px,72vh,780px)}
+  .vs-app .workspace{grid-template-rows:minmax(0,1fr) auto!important}
+  .vs-app .side.right{max-height:44%; overflow:auto}
+}
+@media (max-width:560px){
+  /* the demo code has to fit a 390px screen without clipping mid-line */
+  .vs-app .hl,.vs-app .codearea{font-size:11px; line-height:19px; padding:9px 8px}
+  .vs-app .gutter{font-size:10px; padding-inline:6px!important}
+  .vs-app .editorbar{font-size:11px}
+}
+@media (max-width:900px){
+  .vs-app{height:auto; display:block}
+  .vs-app .workspace{display:grid; height:auto!important;
+    grid-template-columns:minmax(0,1fr)!important; grid-template-rows:minmax(420px,58vh) auto auto!important}
+  .vs-app .center{grid-column:1!important; grid-row:1!important; height:auto!important}
+  .vs-app .side.left{grid-column:1!important; grid-row:3!important}
+  .vs-app .side.right{grid-column:1!important; grid-row:2!important; max-height:none}
+  .vs-app .side{overflow:visible}
+}
+
+
+/* narrower: the app keeps its own responsive layout, the frame lets it grow */
+@media (max-width:1180px){
+  .vs-app{height:clamp(560px,72vh,780px)}
+  .vs-app .workspace{grid-template-rows:minmax(0,1fr) auto!important}
+  .vs-app .side.right{max-height:44%; overflow:auto}
+}
+@media (max-width:560px){
+  /* the demo code has to fit a 390px screen without clipping mid-line */
+  .vs-app .hl,.vs-app .codearea{font-size:11px; line-height:19px; padding:9px 8px}
+  .vs-app .gutter{font-size:10px; padding-inline:6px!important}
+  .vs-app .editorbar{font-size:11px}
+}
+@media (max-width:900px){
+  .vs-app{height:auto; display:block}
+  .vs-app .workspace{display:grid; height:auto!important;
+    grid-template-columns:minmax(0,1fr)!important; grid-template-rows:minmax(420px,58vh) auto auto!important}
+  .vs-app .center{grid-column:1!important; grid-row:1!important; height:auto!important}
+  .vs-app .side.left{grid-column:1!important; grid-row:3!important}
+  .vs-app .side.right{grid-column:1!important; grid-row:2!important; max-height:none}
+  .vs-app .side{overflow:visible}
+}
+
+
+/* the app's own header carries the brand */
+.vs-app .brand{display:flex!important; align-items:center; gap:8px; margin-inline-start:auto}
+.vs-app .brand .vsmark{
+  width:20px; height:20px; border-radius:5px; background:var(--brand); color:#fff;
+  display:grid; place-items:center; font-family:var(--mono); font-size:13px; font-weight:700; line-height:1;
+}
+.vs-app #brandName{font-size:13px; font-weight:600; color:#e7e7e7}
+.vs-app .tscroll{overflow-x:auto}
+.vs-app #brandTag{display:none!important}
+.vs-lang{display:flex; align-items:center; margin-inline-end:6px}
+.vs-lang select{
+  appearance:none; -webkit-appearance:none; background:#313131; color:#e7e7e7;
+  border:1px solid rgba(255,255,255,.14); border-radius:4px; padding:4px 9px;
+  font-family:var(--mono); font-size:11.5px; cursor:pointer;
+}
+.vs-lang select:hover{background:#3c3c3c}
+.vs-fixbtn{width:100%; margin:0 0 8px; font-size:12.5px; padding:7px 10px}
+.vs-fixbtn:disabled{opacity:.6; cursor:default}
+.vs-why{margin:0 0 6px; padding:9px 12px; background:#20262d; border-bottom:1px solid rgba(255,255,255,.08); font-size:12px; line-height:1.6; color:#cfcfcf}
+.vs-why b{display:block; margin-bottom:4px; color:#e7e7e7; font-size:12px}
+.vs-why p{margin:2px 0; color:#c8c8c8}
+.vs-why span{color:#8ab4f8; font-weight:600}
+/* the checker chip sits on its own line; long tokens wrap instead of clipping */
+.vs-app .verdict .vs{white-space:pre-line; overflow-wrap:anywhere}
+.vs-app .trace-line, .vs-app .bkwhy{overflow-wrap:anywhere}
+.vs-app .ltr-tok{white-space:nowrap}
+.vs-app .brand #brandName .wa-w1{color:#d4d4d4}
+.vs-app .brand #brandName .wa-w2{color:#0078d4; font-weight:700}
+/* review sheet: readable diff rows and a footer that stays inside the frame */
+.vs-app .waRev .wpr.b{background:#3a1d1d; color:#ff7b72}
+.vs-app .waRev .wpr.g{background:#12261e; color:#7ee787}
+.vs-app .waRev .wline.bad .wt{color:#ffb3b3}
+.vs-app .waRev .wline.bad .wg{color:#ff9b95}
+.vs-app .waRev .wline.good .wt{color:#7ee787}
+.vs-app .waRev .wline.good .wg{color:#8fd6a0}
+.vs-app .waRev .wpf{flex-wrap:wrap; row-gap:6px; padding-inline-end:4px}
+.vs-app .waRev .wmini{white-space:normal; max-width:100%}
+.vs-app .waRev .wacts{flex-wrap:wrap; row-gap:6px}
+.vs-app .waRev .wcode{padding-bottom:10px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 20px),rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 20px),rgba(0,0,0,0) 100%)}
+html.vs-busy #btnRun, html.vs-busy #btnFixAll{opacity:.55}
+.vs-app .sbody.acts{flex-wrap:wrap}
+@media (max-width:560px){
+  .vs-app .res{font-size:10px}
+  .vs-app .res th, .vs-app .res td{padding:4px 5px}
+  .vs-app .res th:nth-child(3), .vs-app .res td:nth-child(3){display:none}
+  .vs-app .res td:last-child{white-space:normal}
+  .vs-app .workspace{grid-template-rows:minmax(560px,auto) auto auto!important}
+  .vs-app .res{width:100%!important; min-width:0!important; table-layout:fixed}
+  .vs-app .res th, .vs-app .res td{white-space:normal; overflow-wrap:anywhere}
+  .vs-app .sbody.acts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .vs-app .sbody.acts .btn{width:100%; min-width:0}
+}
+@media (max-width:820px){
+  /* a phone reads the tool as a scrolling page, not a clipped window */
+  body{padding:0; overflow:auto}
+  .vsframe{height:auto; min-height:100dvh; border-radius:0; box-shadow:none; overflow:visible}
+}
+
+/* the app fills the frame instead of a fixed window height */
+.vs-app{height:auto!important; flex:1 1 auto; min-height:0}
+@media (max-width:900px){ .vs-app{height:auto!important} }
+
+/* v17 polish only: same layout/text, clearer spacing, contrast and touch targets */
+:root{--vs-page:#e9eaec}
+body{padding:14px}
+.vsframe{height:calc(100dvh - 28px);border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.16),0 30px 70px -38px rgba(0,0,0,.6),0 8px 20px -14px rgba(0,0,0,.3)}
+.vsbar{height:36px;padding:0 14px}
+.vs-app{--fg:#d6d6d6;--muted:#b8b8be;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.2);--radius:8px;--topbar:44px;font-size:13px;line-height:1.55}
+.vs-app .topbar{padding:0 12px;gap:10px}
+.vs-app .iconbtn{height:30px;padding:0 12px;border-radius:6px}
+.vs-app .side{padding:12px}
+.vs-app .sect{border-radius:8px;margin-bottom:10px}
+.vs-app .sect>summary{padding:10px 12px;font-size:12.5px;cursor:pointer}
+.vs-app .sbody{padding:2px 12px 12px;gap:9px}
+.vs-app .editorbar{min-height:40px;height:auto;padding:5px 10px;gap:8px}
+.vs-app .gutter{color:#8f8f96}
+.vs-app .gutter .gnums{line-height:21px}
+.vs-app .hl,.vs-app .codearea{font-size:13px;line-height:21px;padding:12px 14px}
+.vs-app .btn{min-height:30px;height:auto;padding:5px 12px;border-radius:6px;font-size:12.5px;transition:background .12s ease,border-color .12s ease}
+.vs-app .btn-primary,.vs-app .btn.primary{padding-inline:16px}
+.vs-app .btabs{min-height:36px;padding-inline:10px;gap:4px}
+.vs-app .btab{padding:7px 10px;font-size:12px}
+.vs-app .find{border-radius:8px;padding:12px;margin-bottom:10px}
+.vs-app .verdict{border-radius:8px;padding:12px;margin-bottom:10px}
+.vs-app .fld{min-height:32px;padding:7px 9px;border-radius:6px;font-size:12px}
+.vs-lang select{min-height:30px;border-radius:6px;padding:5px 10px}
+.vs-fixbtn{padding:9px 12px;margin-bottom:10px}
+.vs-app :focus-visible{outline:2px solid #3794ff;outline-offset:2px}
+.vs-app .codearea:focus-visible{outline:none}
+.vs-app ::-webkit-scrollbar{width:10px;height:10px}
+.vs-app ::-webkit-scrollbar-thumb{background:#424242;border:2px solid transparent;border-radius:8px;background-clip:padding-box}
+.vs-app ::-webkit-scrollbar-thumb:hover{background:#555;background-clip:padding-box}
+.vs-app ::-webkit-scrollbar-track{background:transparent}
+@media (max-width:820px){
+  body{padding:0}
+  .vsframe{height:auto;min-height:100dvh;border-radius:0}
+  .vs-app .btn,.vs-app .iconbtn{min-height:36px}
+  .vs-app .side{padding:10px}
+  .vs-app .topbar{flex-wrap:wrap;height:auto;min-height:44px;padding-block:6px}
+}
+@media (max-width:560px){
+  .vs-app .hl,.vs-app .codearea{font-size:11.5px;line-height:20px;padding:10px}
+  .vs-app .gutter .gnums{line-height:20px}
+  .vs-app .sect>summary{padding:11px 12px}
+}
+
+/* v23 mobile: bigger tap targets, no sideways scroll */
+@media (max-width:820px){
+  html,body{overflow-x:hidden}
+  .vs-app .btn,.vs-app .iconbtn,.vs-app .btab{min-height:44px}
+  .vs-app .fld,.vs-lang select{min-height:44px;font-size:16px}
+  .vs-app .sect>summary{min-height:44px;display:flex;align-items:center}
+  .vs-app .codearea{font-size:16px}
+  .vs-app .hl{font-size:16px}
+}
+/* v23 mobile: one scroll, real tap targets, no clipped panels */
+.vs-app #gates{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.vs-app .gutter{padding-top:12px}
+.vs-app .gutter .gl{line-height:21px}
+.vs-app .fline code{overflow-wrap:anywhere;word-break:break-word}
+.vs-app .sumchip{max-width:100%;overflow-wrap:anywhere}
+.vs-app .hrow{flex-wrap:wrap}
+.toast{max-width:calc(100vw - 24px)}
+@media (max-width:900px){
+  body{overflow:auto}
+  .vsframe{height:auto;min-height:100dvh;border-radius:0;box-shadow:none;overflow:visible}
+  .vs-app{overflow:visible}
+  .vs-app .btabs{overflow-x:auto;scrollbar-width:none}
+  .vs-app #runMeta{display:none}
+  .vs-app .findbar{flex-wrap:wrap}
+  .vs-app .waRev .wline{grid-template-columns:28px minmax(0,1fr)}
+  .vs-app .waRev .wt{white-space:pre-wrap;overflow-wrap:anywhere}
+}
+@media (max-width:820px){
+  .vs-app .waRev .wapply,.vs-app .waRev .wmini,.vs-app .waRev .wchip,.vs-app .waRev .wundo{min-height:44px}
+  .vs-app .waRev .wclose{width:44px;height:44px}
+  .vs-app .fld,.vs-app .findbar input,.vs-app #intent{font-size:16px}
+}
+@media (max-width:560px){
+  .vs-app .gutter{flex-basis:38px;padding-top:10px}
+  .vs-app .gutter .gl{line-height:20px}
+  .vs-app .pill{white-space:normal}
+}
+
+/* ---- CodeMirror 6 editor (v32): VS Code dark surface, LTR, fills wrap ----
+   Gutter alignment: CodeMirror itself offsets the first gutter element by
+   .cm-content's top padding, so .cm-gutters must have NO top padding of its
+   own (v31 added 10px = half the 20px line, dropping numbers half a line).
+   Content, lines and gutter share identical font metrics so baselines match. */
+.vs-app .editorwrap{direction:ltr}
+.vs-app .codewrap{position:relative;flex:1 1 auto;min-width:0;min-height:0;display:flex}
+#cmHost{display:none;position:absolute;inset:0;direction:ltr;text-align:left;overflow:hidden}
+#cmHost .cm-editor{height:100%;max-height:100%;display:flex;flex-direction:column;outline:none;direction:ltr;text-align:left;font-size:12.5px;line-height:20px}
+#cmHost .cm-scroller{flex:1 1 auto;min-height:0;overflow:auto;font-family:var(--vs-mono);font-size:12.5px;line-height:20px;direction:ltr;align-items:stretch}
+#cmHost .cm-gutters{flex:0 0 auto;align-self:stretch;padding:0;margin:0;font-family:var(--vs-mono);font-size:12.5px;line-height:20px}
+#cmHost .cm-gutterElement{margin:0;padding-top:0;padding-bottom:0;font-size:12.5px;line-height:20px;box-sizing:border-box}
+#cmHost .cm-content{flex:1 1 auto;min-width:0;text-align:left;padding:10px 0;font-family:var(--vs-mono);font-size:12.5px;line-height:20px}
+#cmHost .cm-line{padding-top:0;padding-bottom:0;font-size:12.5px;line-height:20px}
+.vs-app .editorwrap.cm-on #cmHost{display:block}
+.vs-app .editorwrap.cm-on .gutter,
+.vs-app .editorwrap.cm-on .hl,
+.vs-app .editorwrap.cm-on .codearea{display:none!important}
+@media (max-width:820px){
+  #cmHost .cm-editor,#cmHost .cm-scroller,#cmHost .cm-gutters,
+  #cmHost .cm-gutterElement,#cmHost .cm-content,#cmHost .cm-line{font-size:13px;line-height:21px}
+  #cmHost .cm-content{padding:8px 0}
+  #cmHost .cm-gutters{padding:0}
+}
+
+
+/* ---- v35: small muted Arabic (notebook/log) must stay joined ----
+   Root cause was not letter-spacing (v34 zeroed it): .kv, .bkdet>summary,
+   .bkwhy and .log set Arabic UI text in var(--mono) + direction:ltr.
+   Monospace stacks (PlexMono/JetBrains Mono/Consolas/Courier) have no joined
+   Arabic shaping, so Chrome fell back per-glyph and letters rendered isolated
+   and spaced. Arabic UI text goes back to the Arabic sans (PlexAr) + RTL;
+   numbers/code inside keep mono LTR via the child rules below. */
+html[lang="ar"] .vs-app .kv,
+html[lang="ar"] .vs-app .bkdet>summary,
+html[lang="ar"] .vs-app .bkwhy,
+html[lang="ar"] .vs-app .hrow,
+html[lang="ar"] .vs-app .hintline,
+html[lang="ar"] .vs-app .io-label,
+html[lang="ar"] .vs-app .log,
+html[lang="ar"] .vs-app .logline,
+html[lang="ar"] .vs-app .linechip,
+html[lang="ar"] .vs-app .tcue,
+html[lang="ar"] .vs-app .msg,
+html[lang="ar"] .vs-app #gates .lbl,
+html[lang="ar"] .vs-app .askbox .fld{
+  font-family:var(--vs-sans)!important;
+  letter-spacing:0!important;
+  word-spacing:normal!important;
+  text-transform:none!important;
+  font-variant-ligatures:normal;
+  font-feature-settings:normal;
+}
+html[lang="ar"] .vs-app .kv,
+html[lang="ar"] .vs-app .bkdet>summary,
+html[lang="ar"] .vs-app .hrow,
+html[lang="ar"] .vs-app .hintline,
+html[lang="ar"] .vs-app .io-label,
+html[lang="ar"] .vs-app #gates .lbl{
+  direction:rtl!important;
+  text-align:right;
+}
+html[lang="ar"] .vs-app .bkwhy,
+html[lang="ar"] .vs-app .log,
+html[lang="ar"] .vs-app .logline,
+html[lang="ar"] .vs-app .msg{
+  direction:rtl!important;
+  text-align:start;
+  unicode-bidi:plaintext;
+  word-break:normal;
+  overflow-wrap:anywhere;
+}
+html[lang="ar"] .vs-app .bkwhy{font-size:11.5px;line-height:1.65}
+html[lang="ar"] .vs-app .hintline,
+html[lang="ar"] .vs-app .io-label{font-size:11.5px}
+html[lang="ar"] .vs-app .log{font-size:12px;line-height:1.65}
+html[lang="ar"] .vs-app .bkdet>summary .kv{flex:1 1 auto}
+/* numbers / code / stored input inside those rows stay mono LTR */
+html[lang="ar"] .vs-app .kv b,
+html[lang="ar"] .vs-app .bkwhy .miniin,
+html[lang="ar"] .vs-app .bkwhy pre,
+html[lang="ar"] .vs-app .bkwhy code,
+html[lang="ar"] .vs-app .log code{
+  font-family:var(--vs-mono)!important;
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+html[lang="ar"] .vs-app .askbox .fld{direction:rtl!important;text-align:right}
