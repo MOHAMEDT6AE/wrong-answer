@@ -1,0 +1,29 @@
+name: unpack-v85
+on:
+  push:
+    paths: ['final-submission-v85.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          rm -rf /tmp/v85pkg && mkdir -p /tmp/v85pkg
+          unzip -q final-submission-v85.zip -d /tmp/v85pkg
+          SRC=/tmp/v85pkg/v85
+          test -f "$SRC/README.md"
+          test -f "$SRC/site/index.html"
+          cp "$SRC"/*.md .
+          cp "$SRC/repo-files.txt" . || true
+          mkdir -p site
+          cp -a "$SRC/site/." site/
+          cp -a "$SRC/site/." .
+          rm -f final-submission-v85.zip .github/workflows/unpack-v85.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "feat Wrong Answer v85"
+          git push
